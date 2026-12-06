@@ -1,11 +1,11 @@
 # TicketPlus Web
 
-The package and CI workflow are development scaffolds. Their checks validate the scaffold; the service functionality is still to be implemented.
-
-`src/realtime-sync.ts` is an early client utility that rejoins rooms and reloads state after reconnection. The Next.js application and pages are not yet implemented.
-
 Next.js App Router frontend for the ticket lobby, live seat map, split room, ticket wallet, organizer dashboard, and auth. It authenticates REST requests with bearer tokens and connects directly to realtime-service using the JWT handshake.
 
 ## Environment
 
 `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_REALTIME_URL`
+
+Copy `.env.example` to `.env.local` and point these public URLs to the gateway and realtime service. Install dependencies with `pnpm install`, start development with `pnpm dev`, and run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` for local checks.
+
+Payment checkout, AI, live updates, and QR check-in require the corresponding running backend services and their configuration. End-to-end verification against deployed services and test-mode payment credentials remains outstanding.

@@ -1,2 +1,4 @@
 allowBuilds:
   esbuild: true
+  '@ticketplus/contracts@https://codeload.github.com/jagankumarpatra/TicketPlus/tar.gz/68080388ef01be9b3e39a324334dd07f24c45c21': true
+  '@ticketplus/contracts@https://codeload.github.com/jagankumarpatra/TicketPlus/tar.gz/dedff75d8b3ad62427b647bb6309c6bb410254b6': true
