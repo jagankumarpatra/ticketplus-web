@@ -1,5 +1,7 @@
 # TicketPlus Web
 
+**[Open the live TicketPlus app ↗](https://ticketplus-serverless-ops-fh7d.vercel.app/)**
+
 ### The event experience, from discovery to the door
 
 The Next.js interface brings together event discovery, seat selection, group payments, ticket wallet and organizer tools. It speaks to the REST gateway and subscribes to realtime updates with Socket.IO.
