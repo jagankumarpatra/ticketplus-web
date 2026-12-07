@@ -33,7 +33,7 @@ flowchart LR
     Gateway --> Serverless[Serverless ops]
 ```
 
-**Current boundaries:** A complete cancellation flow is not yet deployed. QR camera check-in needs real-device verification, the deployed AI experience has returned an error, and role separation, support delivery and navigation still need work. A complete test payment and refund have not been verified.
+**Current boundaries:** Cancellation and refund queuing are implemented and tested with simulated providers; actual provider refunds remain unverified. QR camera check-in needs real-device verification, the deployed AI experience has returned an error, and role separation, support delivery and navigation still need work. A complete test payment and refund have not been verified.
 
 ## Run and configure
 

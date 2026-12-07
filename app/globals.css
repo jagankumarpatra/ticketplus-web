@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+.auth-form textarea { width: 100%; border: 1px solid #3b3443; background: #100e15; color: white; border-radius: 7px; padding: 13px; font: inherit; resize: vertical; }
+.discovery-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin: 22px 0; }
+.discovery-filters label { display: grid; gap: 8px; color: #d7cfdd; font-size: 13px; font-weight: 700; }
+.discovery-filters input, .discovery-filters select { width: 100%; min-height: 46px; border: 1px solid #3b3443; background: #15131d; color: white; border-radius: 7px; padding: 10px 12px; font: inherit; }
+@media (max-width: 640px) { .discovery-filters { grid-template-columns: 1fr; } }
+
 :root { color-scheme: dark; --bg: #0b0a10; --surface: #15131d; --surface-2: #1c1925; --border: #2c2837; --muted: #a19bac; --white: #f8f6fb; --accent: #bd9cff; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
