@@ -1,13 +1,52 @@
 # TicketPlus Web
 
-Next.js App Router frontend for the ticket lobby, live seat map, split room, ticket wallet, organizer dashboard, and auth. It authenticates REST requests with bearer tokens and connects directly to realtime-service using the JWT handshake.
+### The event experience, from discovery to the door
 
-## Environment
+The Next.js interface brings together event discovery, seat selection, group payments, ticket wallet and organizer tools. It speaks to the REST gateway and subscribes to realtime updates with Socket.IO.
 
-`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_REALTIME_URL`
+```mermaid
+flowchart LR
+    A[Discover events] --> B[Select a seat]
+    B --> C{Checkout}
+    C -->|Individual| D[Payment]
+    C -->|Group| E[Split room] --> D
+    D --> F[Ticket wallet]
+    F --> G[QR check-in]
+    O[Organizer] --> H[Event dashboard and check-in]
+```
 
-Copy `.env.example` to `.env.local` and point these public URLs to the gateway and realtime service. Install dependencies with `pnpm install`, start development with `pnpm dev`, and run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` for local checks.
+| Screen / capability | Connected system |
+| --- | --- |
+| Authentication, event listing and booking | Gateway → booking service |
+| Seat availability and room updates | Realtime service → Redis events |
+| Checkout and split coordination | Gateway → serverless ops and booking |
+| Ticket wallet and organizer check-in | Booking service |
+| Event concierge | Serverless ops → Gemini |
 
-Payment checkout, AI, live updates, and QR check-in require the corresponding running backend services and their configuration. End-to-end verification against deployed services and test-mode payment credentials remains outstanding.
+```mermaid
+flowchart LR
+    Browser -->|REST + bearer JWT| Gateway
+    Browser <-->|Socket.IO + JWT| Realtime
+    Gateway --> Booking
+    Gateway --> Serverless[Serverless ops]
+```
 
-Cloud deployment and required settings are documented in [docs/deployment.md](docs/deployment.md).
+**Current boundaries:** A complete cancellation flow is not yet deployed. QR camera check-in needs real-device verification, the deployed AI experience has returned an error, and role separation, support delivery and navigation still need work. A complete test payment and refund have not been verified.
+
+## Run and configure
+
+Use Node 22 and the pnpm version in `package.json`. Copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_API_URL` to the gateway origin and `NEXT_PUBLIC_REALTIME_URL` to the realtime origin. These are public browser configuration values; do not put secrets in them.
+
+```bash
+pnpm install
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
+
+The frontend needs the relevant backend services and provider configuration for full journeys. See the [deployment guide](docs/deployment.md).
+
+---
+[TicketPlus architecture & repositories](https://github.com/jagankumarpatra/TicketPlus) · [Master specification (PDF)](https://github.com/jagankumarpatra/TicketPlus/blob/main/docs/TicketPlus_Project1_Master_Specification_v4.pdf) · [Deployment guide](https://github.com/jagankumarpatra/ticketplus-web/blob/main/docs/deployment.md)
